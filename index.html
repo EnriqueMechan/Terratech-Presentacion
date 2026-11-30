@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Presentación académica: Propuesta de implementación de un sistema web para optimizar la gestión, asignación y seguimiento de tareas del personal en TERRATECH S.A.C. — Mechán Eneque, Juan Enrique. Noviembre de 2026.">
+<title>Propuesta de implementación de un sistema web para optimizar la gestión, asignación y seguimiento de tareas del personal en TERRATECH S.A.C.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Marcadores de flecha compartidos por todos los diagramas SVG -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <marker id="arwN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#172230"></path>
+    </marker>
+    <marker id="arwNsr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#172230"></path>
+    </marker>
+    <marker id="arwO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#f57c00"></path>
+    </marker>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:99;background:#172230;color:#e9eff6;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-family:Inter,'Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.6">
+    Esta presentación necesita JavaScript para navegar con el teclado.<br>
+    Activa JavaScript vuelve a cargar la página.
+  </div>
+</noscript>
+
+<main class="viewport" id="viewport">
+  <div class="deck" id="deck">
+
+    <!-- ============ 01 · Portada ============ -->
+    <section class="slide slide--dark is-active" aria-label="Diapositiva 1 de 11: Portada" aria-hidden="false">
+      <div class="brand">
+        <div class="brand-mark">TERRATECH</div>
+        <div class="brand-sub">Presentación académica</div>
+      </div>
+      <div class="portada">
+        <div class="p-rule"></div>
+        <h1 class="p-title">Propuesta de implementación de un sistema web para optimizar la gestión, asignación y seguimiento de tareas del personal en TERRATECH S.A.C.</h1>
+        <div class="p-meta">
+          <div>
+            <div class="p-meta-label">Autor</div>
+            <div class="p-meta-value">Mechán Eneque, Juan Enrique</div>
+          </div>
+          <div>
+            <div class="p-meta-label">Fecha</div>
+            <div class="p-meta-value">noviembre de 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="hint-row">
+        <span><kbd>←</kbd><kbd>→</kbd>navegar</span>
+        <span><kbd>Espacio</kbd>siguiente</span>
+        <span><kbd>I</kbd>índice</span>
+        <span><kbd>N</kbd>notas del expositor</span>
+        <span><kbd>F</kbd>pantalla completa</span>
+        <span><kbd>Esc</kbd>cerrar</span>
+      </div>
+    </section>
+
+    <!-- ============ 02 · Contexto y problemática ============ -->
+    <section class="slide" aria-label="Diapositiva 2 de 11: Contexto y problemática" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">02 · 45 s</div>
+        <h2 class="slide-title">Contexto y problemática</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row">
+          <div class="col col-640 col--mid">
+            <svg class="diagram" viewBox="0 0 640 340" role="img" aria-label="Coordinación actual: el jefe trabaja con clientes, asigna a un responsable de proyecto y éste a programadores y practicantes; los medios son WhatsApp y videoconferencia.">
+              <rect class="dg-box" x="20" y="30" width="160" height="64" rx="8"></rect>
+              <text class="dg-t" x="100" y="69">Clientes</text>
+              <rect class="dg-box" x="460" y="30" width="160" height="64" rx="8"></rect>
+              <text class="dg-t" x="540" y="69">Jefe</text>
+              <line class="dg-line" x1="184" y1="62" x2="456" y2="62" marker-start="url(#arwNsr)" marker-end="url(#arwN)"></line>
+              <text class="dg-m" x="320" y="46">diseña · cotiza · acuerda plazos</text>
+              <line class="dg-line" x1="540" y1="94" x2="540" y2="166" marker-end="url(#arwN)"></line>
+              <text class="dg-m-start" x="552" y="134">asigna</text>
+              <rect class="dg-box" x="460" y="170" width="160" height="64" rx="8"></rect>
+              <text class="dg-t" x="540" y="196">Responsable</text>
+              <text class="dg-t" x="540" y="218">de proyecto</text>
+              <path class="dg-line" d="M540 234 V266"></path>
+              <path class="dg-line" d="M200 266 H540"></path>
+              <line class="dg-line" x1="200" y1="266" x2="200" y2="286" marker-end="url(#arwN)"></line>
+              <line class="dg-line" x1="540" y1="266" x2="540" y2="286" marker-end="url(#arwN)"></line>
+              <circle cx="540" cy="266" r="3.5" fill="#172230"></circle>
+              <rect class="dg-box" x="110" y="290" width="180" height="46" rx="8"></rect>
+              <text class="dg-t-sm" x="200" y="319">Programadores</text>
+              <rect class="dg-box" x="450" y="290" width="180" height="46" rx="8"></rect>
+              <text class="dg-t-sm" x="540" y="319">Practicantes</text>
+              <rect class="dg-pill" x="30" y="140" width="330" height="46" rx="23"></rect>
+              <text class="dg-t-sm" x="195" y="169">Medios: WhatsApp · videoconferencia</text>
+            </svg>
+          </div>
+          <div class="col col-504 col--pin">
+            <div class="sec-label">Situación actual</div>
+            <div class="points">
+              <div class="point">
+                <div class="point-t">Desarrollo web y alojamiento</div>
+                <div class="point-s">El jefe coordina con clientes, diseña, cotiza, acuerda plazos y asigna un responsable principal.</div>
+              </div>
+              <div class="point">
+                <div class="point-t">Apoyo de practicantes</div>
+                <div class="point-s">Los practicantes pueden apoyar con tareas dentro del equipo.</div>
+              </div>
+              <div class="point">
+                <div class="point-t">Seguimiento disperso</div>
+                <div class="point-s">La coordinación diaria depende de conversaciones por WhatsApp y videoconferencia.</div>
+              </div>
+            </div>
+            <div class="callout">Oportunidad de mejora: centralizar responsables, estados, entregables y plazos.</div>
+            <div class="chip-row">
+              <span class="chip">Sin medición de reducción de tiempos en la empresa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · Objetivo y alcance ============ -->
+    <section class="slide" aria-label="Diapositiva 3 de 11: Objetivo y alcance" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">03 · 35 s</div>
+        <h2 class="slide-title">Objetivo y alcance</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <p class="lead">Objetivo general propuesto: <strong>optimizar la gestión, asignación y seguimiento</strong> de tareas del personal mediante un sistema web.</p>
+        <svg class="diagram" viewBox="0 0 1160 140" role="img" aria-label="Alcance en cuatro pasos: centralizar, asignar, seguir, revisar.">
+          <polygon points="0,10 230,10 270,70 230,130 0,130" fill="#172230"></polygon>
+          <polygon points="280,10 510,10 550,70 510,130 280,130 320,70" fill="#172230"></polygon>
+          <polygon points="560,10 790,10 830,70 790,130 560,130 600,70" fill="#172230"></polygon>
+          <polygon points="840,10 1070,10 1110,70 1070,130 840,130 880,70" fill="#f57c00"></polygon>
+          <text class="chev-t" x="135" y="78">Centralizar</text>
+          <text class="chev-t" x="415" y="78">Asignar</text>
+          <text class="chev-t" x="695" y="78">Seguir</text>
+          <text class="chev-t-d" x="975" y="78">Revisar</text>
+        </svg>
+        <div class="sec-label">Objetivos operativos</div>
+        <div class="ops">
+          <div class="op">
+            <div class="op-t">Organizar responsabilidades</div>
+            <div class="op-s">asignación según roles</div>
+          </div>
+          <div class="op">
+            <div class="op-t">Controlar estados y plazos</div>
+            <div class="op-s">estados y fechas</div>
+          </div>
+          <div class="op">
+            <div class="op-t">Conservar historial</div>
+            <div class="op-s">historial de revisión</div>
+          </div>
+          <div class="op">
+            <div class="op-t">Generar avisos y reportes</div>
+            <div class="op-s">avisos · PDF · Excel</div>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Sistema funcional y probado localmente · no se afirma implantación en la empresa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · Flujo del sistema ============ -->
+    <section class="slide" aria-label="Diapositiva 4 de 11: Flujo del sistema" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">04 · 45 s</div>
+        <h2 class="slide-title">Flujo del sistema</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <svg class="diagram" viewBox="0 0 1160 420" role="img" aria-label="Flujo principal: cliente, cotización de desarrollo aceptada, proyecto, responsable, tareas, entrega, revisión, aprobación y cierre, historial y reportes. Rama separada: cotización de hosting y dominio, servicio, renovación.">
+          <!-- Fila 1 -->
+          <rect class="dg-box" x="40" y="20" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="137" y="55">Cliente</text>
+          <line class="dg-line" x1="239" y1="50" x2="259" y2="50" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="263" y="20" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="360" y="45">Cotización de desarrollo</text>
+          <text class="dg-t" x="360" y="65">aceptada</text>
+          <line class="dg-line" x1="462" y1="50" x2="482" y2="50" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="486" y="20" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="583" y="55">Proyecto</text>
+          <line class="dg-line" x1="685" y1="50" x2="705" y2="50" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="709" y="20" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="806" y="45">Responsable</text>
+          <text class="dg-t" x="806" y="65">de proyecto</text>
+          <line class="dg-line" x1="908" y1="50" x2="928" y2="50" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="932" y="20" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="1029" y="55">Tareas</text>
+          <!-- Conector de vuelta -->
+          <path class="dg-line" d="M1029 80 V132 H145 V186" marker-end="url(#arwN)"></path>
+          <!-- Fila 2 -->
+          <rect class="dg-box" x="40" y="190" width="210" height="60" rx="8"></rect>
+          <text class="dg-t" x="145" y="225">Entrega</text>
+          <line class="dg-line" x1="254" y1="220" x2="276" y2="220" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="280" y="190" width="195" height="60" rx="8"></rect>
+          <text class="dg-t" x="377" y="225">Revisión</text>
+          <line class="dg-line" x1="479" y1="220" x2="501" y2="220" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="505" y="190" width="210" height="60" rx="8"></rect>
+          <text class="dg-t" x="610" y="215">Aprobación</text>
+          <text class="dg-t" x="610" y="235">y cierre</text>
+          <line class="dg-line" x1="719" y1="220" x2="741" y2="220" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="745" y="190" width="300" height="60" rx="8"></rect>
+          <text class="dg-t" x="895" y="215">Historial</text>
+          <text class="dg-t" x="895" y="235">y reportes</text>
+          <!-- Rama hosting y dominio -->
+          <path class="dg-line dg-dash" d="M137 80 V112 H18 V359 H36" marker-end="url(#arwN)"></path>
+          <rect class="dg-box" x="40" y="330" width="250" height="58" rx="8"></rect>
+          <text class="dg-t" x="165" y="354">Cotización hosting</text>
+          <text class="dg-t" x="165" y="374">y dominio</text>
+          <line class="dg-line dg-dash" x1="294" y1="359" x2="316" y2="359" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="320" y="330" width="190" height="58" rx="8"></rect>
+          <text class="dg-t" x="415" y="364">Servicio</text>
+          <line class="dg-line dg-dash" x1="514" y1="359" x2="536" y2="359" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="540" y="330" width="190" height="58" rx="8"></rect>
+          <text class="dg-t" x="635" y="364">Renovación</text>
+        </svg>
+        <div class="chip-row">
+          <span class="chip">La aceptación comercial no es una orden automática al trabajador</span>
+          <span class="chip">El revisor autorizado decide la aprobación y el cierre</span>
+          <span class="chip">Hosting y dominios: seguimiento propio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · Roles y control de avance ============ -->
+    <section class="slide" aria-label="Diapositiva 5 de 11: Roles y control de avance" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">05 · 50 s</div>
+        <h2 class="slide-title">Roles y control de avance</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row">
+          <div class="col col-350 col--pin">
+            <div class="sec-label">Tres roles</div>
+            <div class="points">
+              <div class="point">
+                <div class="point-t">Propietario</div>
+                <div class="point-s">Administra el sistema y el cierre de proyectos.</div>
+              </div>
+              <div class="point">
+                <div class="point-t">Supervisor</div>
+                <div class="point-s">Coordina proyectos expresamente autorizados.</div>
+              </div>
+              <div class="point">
+                <div class="point-t">Colaborador</div>
+                <div class="point-s">Trabaja en sus asignaciones.</div>
+              </div>
+            </div>
+            <div class="callout">La aplicación evita autoaprobaciones.</div>
+          </div>
+          <div class="col col-300 col--pin">
+            <div class="sec-label">Control de avance</div>
+            <svg class="diagram" viewBox="0 0 300 240" role="img" aria-label="Escalera de avance con los hitos 0, 40, 80 y 100, con una flecha de corrección de 80 a 40.">
+              <rect class="dg-box-dark" x="16" y="184" width="52" height="40"></rect>
+              <rect class="dg-box-dark" x="92" y="124" width="52" height="100"></rect>
+              <rect class="dg-box-dark" x="168" y="64" width="52" height="160"></rect>
+              <rect x="244" y="20" width="52" height="204" fill="#f57c00" stroke="#f57c00" stroke-width="1.6"></rect>
+              <line class="dg-base" x1="12" y1="224" x2="292" y2="224"></line>
+              <text class="lad-n" fill="#ffffff" x="42" y="212">0</text>
+              <text class="lad-n" fill="#ffffff" x="118" y="152">40</text>
+              <text class="lad-n" fill="#ffffff" x="194" y="92">80</text>
+              <text class="lad-n" fill="#172230" x="270" y="50">100</text>
+              <path class="dg-line-o" d="M196 54 C 176 26 136 34 118 108" marker-end="url(#arwO)"></path>
+              <text class="dg-lab" x="150" y="20">corrección</text>
+            </svg>
+            <div class="footnote">0 · 40 · 80 · 100: hitos del flujo, no horas ni esfuerzo medido.</div>
+            <div class="chip-row">
+              <span class="chip">La proporción de tareas aprobadas es un indicador aparte</span>
+            </div>
+          </div>
+          <div class="col col-474">
+            <div class="sec-label">Vistas del sistema · ensayo ficticio</div>
+            <div class="tabs" role="tablist" aria-label="Vistas por rol">
+              <button type="button" class="tab" role="tab" aria-selected="true"
+                data-src="assets/Docker-01-propietario.png"
+                data-alt="Vista del propietario del proyecto Plataforma web de servicios de Horizonte Empresarial"
+                data-cap="Propietario — proyecto «Plataforma web de servicios» (Horizonte) en revisión · copia ficticia de ensayo (18080)">Propietario</button>
+              <button type="button" class="tab" role="tab" aria-selected="false"
+                data-src="assets/Docker-02-supervisor.png"
+                data-alt="Vista del supervisor del proyecto Sitio web corporativo de INNOVA Digital"
+                data-cap="Supervisor — proyecto «Sitio web corporativo» (INNOVA Digital) activo · copia ficticia de ensayo (18080)">Supervisor</button>
+              <button type="button" class="tab" role="tab" aria-selected="false"
+                data-src="assets/Docker-03-colaborador.png"
+                data-alt="Vista del colaborador en la tarea Desarrollo frontend"
+                data-cap="Colaborador — tarea «Desarrollo frontend» con evidencias y entrega a revisión · copia ficticia de ensayo (18080)">Colaborador</button>
+            </div>
+            <figure class="shot" data-zoom role="button" tabindex="0"
+              data-caption="Propietario — proyecto «Plataforma web de servicios» (Horizonte) en revisión · copia ficticia de ensayo (18080); no son datos reales.">
+              <img id="roleShot" src="assets/Docker-01-propietario.png"
+                alt="Vista del propietario del proyecto Plataforma web de servicios de Horizonte Empresarial"
+                draggable="false">
+            </figure>
+            <div class="shot-cap" id="roleShotCap">Propietario — proyecto «Plataforma web de servicios» (Horizonte) en revisión · copia ficticia de ensayo (18080). Clic para ampliar.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · Arquitectura y tecnologías ============ -->
+    <section class="slide" aria-label="Diapositiva 6 de 11: Arquitectura y tecnologías" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">06 · 50 s</div>
+        <h2 class="slide-title">Arquitectura y tecnologías</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <p class="lead">Monolito modular en <strong>Python y Flask</strong>: Jinja2 genera las páginas; Tailwind y JavaScript resuelven la interfaz.</p>
+        <svg class="diagram" viewBox="0 0 1160 245" role="img" aria-label="Arquitectura: navegador con CSS Tailwind y JavaScript local hacia Gunicorn, Flask y Jinja2, luego SQLAlchemy y Psycopg hacia PostgreSQL 18.7; Alembic administra seis migraciones; ReportLab y OpenPyXL generan PDF y Excel.">
+          <rect class="dg-box" x="30" y="36" width="200" height="72" rx="8"></rect>
+          <text class="dg-t" x="130" y="77">Navegador</text>
+          <line class="dg-line" x1="234" y1="72" x2="286" y2="72" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="290" y="36" width="250" height="72" rx="8"></rect>
+          <text class="dg-t" x="415" y="66">Gunicorn / Flask</text>
+          <text class="dg-m" x="415" y="88">Jinja2</text>
+          <line class="dg-line" x1="544" y1="72" x2="596" y2="72" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="600" y="36" width="250" height="72" rx="8"></rect>
+          <text class="dg-t" x="725" y="66">SQLAlchemy</text>
+          <text class="dg-m" x="725" y="88">Psycopg</text>
+          <line class="dg-line" x1="854" y1="72" x2="906" y2="72" marker-end="url(#arwN)"></line>
+          <rect class="dg-box-accent" x="910" y="36" width="220" height="72" rx="8"></rect>
+          <text class="dg-t" x="1020" y="77">PostgreSQL 18.7</text>
+          <rect class="dg-box" x="30" y="160" width="200" height="58" rx="8"></rect>
+          <text class="dg-t-sm" x="130" y="184">CSS Tailwind</text>
+          <text class="dg-m" x="130" y="204">JavaScript local</text>
+          <line class="dg-line" x1="130" y1="158" x2="130" y2="112" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="290" y="160" width="250" height="58" rx="8"></rect>
+          <text class="dg-t-sm" x="415" y="184">ReportLab · OpenPyXL</text>
+          <text class="dg-m" x="415" y="204">PDF / Excel</text>
+          <line class="dg-line" x1="415" y1="158" x2="415" y2="112" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="910" y="160" width="220" height="58" rx="8"></rect>
+          <text class="dg-t-sm" x="1020" y="184">Alembic</text>
+          <text class="dg-m" x="1020" y="204">6 migraciones</text>
+          <line class="dg-line" x1="1020" y1="158" x2="1020" y2="112" marker-end="url(#arwN)"></line>
+        </svg>
+        <div class="sec-label">Inventario técnico del esquema</div>
+        <div class="stats">
+          <div class="stat"><span class="stat-num">24</span><span class="stat-lab">tablas</span></div>
+          <div class="stat"><span class="stat-num">212</span><span class="stat-lab">columnas</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-lab">migraciones</span></div>
+        </div>
+        <div class="footnote">Cifras de inventario técnico, no mediciones de productividad.</div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · Seguridad y correo ============ -->
+    <section class="slide" aria-label="Diapositiva 7 de 11: Seguridad y correo" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">07 · 55 s</div>
+        <h2 class="slide-title">Seguridad y correo</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <p class="lead">Autenticación reforzada y correo saliente controlado.</p>
+        <svg class="diagram" viewBox="0 0 1160 330" role="img" aria-label="Seguridad: contraseña con Argon2id; segundo factor con PyOTP y Google Authenticator, código temporal y secreto cifrado con Fernet; permisos por rol y sesiones revocables. Correo: worker hacia Gmail con STARTTLS en el puerto 587 hasta el buzón autorizado.">
+          <rect class="dg-grp" x="24" y="20" width="560" height="176" rx="10"></rect>
+          <text class="dg-t-l" x="44" y="48">Acceso</text>
+          <rect class="dg-box" x="44" y="64" width="150" height="46" rx="8"></rect>
+          <text class="dg-t" x="119" y="93">Contraseña</text>
+          <line class="dg-line" x1="194" y1="87" x2="236" y2="87" marker-end="url(#arwN)"></line>
+          <rect class="dg-box-accent" x="240" y="64" width="150" height="46" rx="8"></rect>
+          <text class="dg-t" x="315" y="93">Argon2id</text>
+          <rect class="dg-box" x="44" y="130" width="150" height="46" rx="8"></rect>
+          <text class="dg-t" x="119" y="159">Segundo factor</text>
+          <line class="dg-line" x1="194" y1="153" x2="236" y2="153" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="240" y="130" width="120" height="46" rx="8"></rect>
+          <text class="dg-t" x="300" y="159">PyOTP</text>
+          <line class="dg-line" x1="360" y1="153" x2="396" y2="153" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="400" y="130" width="164" height="46" rx="8"></rect>
+          <text class="dg-t-sm" x="482" y="159">Google Authenticator</text>
+          <text class="dg-m-start" x="24" y="218">Código temporal · secreto cifrado con Fernet</text>
+          <rect class="dg-grp" x="616" y="20" width="520" height="176" rx="10"></rect>
+          <text class="dg-t-l" x="636" y="48">Correo (SMTP)</text>
+          <rect class="dg-box" x="636" y="90" width="140" height="54" rx="8"></rect>
+          <text class="dg-t-sm" x="706" y="112">Worker de</text>
+          <text class="dg-m" x="706" y="132">recordatorios</text>
+          <line class="dg-line" x1="776" y1="117" x2="812" y2="117" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="816" y="90" width="150" height="54" rx="8"></rect>
+          <text class="dg-t-sm" x="891" y="112">Gmail</text>
+          <text class="dg-m" x="891" y="132">STARTTLS · 587</text>
+          <line class="dg-line" x1="966" y1="117" x2="1002" y2="117" marker-end="url(#arwN)"></line>
+          <rect class="dg-box" x="1006" y="90" width="110" height="54" rx="8"></rect>
+          <text class="dg-t-sm" x="1061" y="112">Buzón</text>
+          <text class="dg-m" x="1061" y="132">autorizado</text>
+          <text class="dg-m-start" x="636" y="172">El propietario confirma su buzón y autoriza el envío.</text>
+          <line class="dg-line" x1="500" y1="200" x2="500" y2="244" marker-end="url(#arwN)"></line>
+          <line class="dg-line" x1="776" y1="200" x2="776" y2="244" marker-end="url(#arwN)"></line>
+          <rect class="dg-box-dark" x="24" y="248" width="1112" height="56" rx="10"></rect>
+          <text class="dg-t-w" x="580" y="283">Permisos por rol · sesiones revocables</text>
+        </svg>
+        <div class="chip-row">
+          <span class="chip">Segundo factor obligatorio</span>
+          <span class="chip">Sin exponer QR, claves, OTP ni códigos</span>
+          <span class="chip">Datos ficticios solo en avisos internos</span>
+          <span class="chip">Verificación recibida desde Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · Docker y portabilidad USB ============ -->
+    <section class="slide" aria-label="Diapositiva 8 de 11: Docker y portabilidad USB" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">08 · 65 s</div>
+        <h2 class="slide-title">Docker y portabilidad USB</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row">
+          <div class="col col-630">
+            <div class="sec-label">Despliegue local · Docker Desktop / WSL 2</div>
+            <svg class="diagram" viewBox="0 0 630 260" role="img" aria-label="Docker Desktop con WSL 2 ejecuta tres servicios: web con loopback 8080 y 8081, base de datos PostgreSQL 18.7 y recordatorios con worker cada 15 minutos; dos imágenes Linux AMD64, red interna y volúmenes.">
+              <rect class="dg-box" x="16" y="81" width="190" height="94" rx="10"></rect>
+              <text class="dg-t" x="111" y="122">Docker Desktop</text>
+              <text class="dg-m" x="111" y="146">WSL 2</text>
+              <line class="dg-line" x1="206" y1="128" x2="252" y2="128" marker-end="url(#arwN)"></line>
+              <rect class="dg-box" x="256" y="28" width="230" height="56" rx="8"></rect>
+              <text class="dg-t" x="371" y="52">servicio web</text>
+              <text class="dg-m" x="371" y="72">loopback · 8080 / 8081</text>
+              <rect class="dg-box" x="256" y="100" width="230" height="56" rx="8"></rect>
+              <text class="dg-t" x="371" y="124">base de datos</text>
+              <text class="dg-m" x="371" y="144">PostgreSQL 18.7</text>
+              <rect class="dg-box" x="256" y="172" width="230" height="56" rx="8"></rect>
+              <text class="dg-t" x="371" y="196">recordatorios</text>
+              <text class="dg-m" x="371" y="216">worker cada ~15 min</text>
+              <text class="dg-m" x="556" y="124">red interna</text>
+              <text class="dg-m" x="556" y="148">volúmenes</text>
+              <text class="dg-m" x="111" y="206">2 imágenes Linux AMD64</text>
+            </svg>
+            <figure class="shot" data-zoom role="button" tabindex="0"
+              data-caption="docker compose ps --all en la copia aislada de ensayo (18080): servicios db, web y recordatorios activos. Evidencia de ensayo, no producción.">
+              <img src="assets/Docker-04-contenedores.png"
+                alt="Salida de docker compose ps --all con los contenedores de TERRATECH"
+                draggable="false">
+            </figure>
+            <div class="shot-cap">Evidencia: <strong>docker compose ps --all</strong> en copia aislada de ensayo (18080) · no es producción. Clic para ampliar.</div>
+          </div>
+          <div class="col col-514 col--pin">
+            <div class="sec-label">Distribución portable (USB)</div>
+            <svg class="diagram" viewBox="0 0 500 220" role="img" aria-label="Cadena portátil: Dockerfile y Compose, docker save a TAR, TAR con scripts y verificación SHA-256, transferencia a USB, docker load e inicio con claves nuevas y migraciones.">
+              <rect class="dg-box" x="40" y="6" width="420" height="28" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="25">Dockerfile / Compose</text>
+              <line class="dg-line" x1="250" y1="34" x2="250" y2="40" marker-end="url(#arwN)"></line>
+              <rect class="dg-box" x="40" y="44" width="420" height="28" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="63">docker save → imagen TAR</text>
+              <line class="dg-line" x1="250" y1="72" x2="250" y2="78" marker-end="url(#arwN)"></line>
+              <rect class="dg-box" x="40" y="82" width="420" height="28" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="101">TAR + scripts + SHA-256</text>
+              <line class="dg-line" x1="250" y1="110" x2="250" y2="116" marker-end="url(#arwN)"></line>
+              <rect class="dg-box" x="40" y="120" width="420" height="28" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="139">Transferencia a USB</text>
+              <line class="dg-line" x1="250" y1="148" x2="250" y2="154" marker-end="url(#arwN)"></line>
+              <rect class="dg-box" x="40" y="158" width="420" height="28" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="177">docker load</text>
+              <line class="dg-line" x1="250" y1="186" x2="250" y2="192" marker-end="url(#arwN)"></line>
+              <rect class="dg-box-accent" x="40" y="196" width="420" height="24" rx="6"></rect>
+              <text class="dg-t-sm" x="250" y="213">Iniciar: claves nuevas y migraciones</text>
+            </svg>
+            <table class="mini-table">
+              <thead>
+                <tr><th scope="col">Entorno</th><th scope="col">Puerto</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Windows</td><td>5000</td></tr>
+                <tr><td>PORTABLE</td><td>8080</td></tr>
+                <tr><td>DEMO</td><td>8081</td></tr>
+              </tbody>
+            </table>
+            <div class="callout">PORTABLE y DEMO: ≈ 217 MiB cada una. La DEMO crea cuentas nuevas y carga el escenario; no transporta credenciales ni base personal.</div>
+            <div class="chip-row">
+              <span class="chip">Sin instalar Python ni PostgreSQL · sí Docker compatible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 09 · Pruebas y resultados ============ -->
+    <section class="slide" aria-label="Diapositiva 9 de 11: Pruebas y resultados" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">09 · 45 s</div>
+        <h2 class="slide-title">Pruebas y resultados</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row body-row--auto">
+          <div class="col col-640">
+            <div class="sec-label">Suite final de la tarea 009 · reportada por Codex</div>
+            <div class="stats">
+              <div class="stat"><span class="stat-num">143</span><span class="stat-lab">aprobadas</span></div>
+              <div class="stat"><span class="stat-num">4</span><span class="stat-lab">omitidas</span></div>
+              <div class="stat"><span class="stat-num">0</span><span class="stat-lab">fallidas</span></div>
+            </div>
+          </div>
+          <div class="col col-504">
+            <div class="sec-label">Pruebas personales de aceptación</div>
+            <div class="side-block">
+              <div class="side-num">50</div>
+              <div class="side-title">cuatro bloques: 007-A · 007-B · 007-C · 007-D</div>
+              <div class="side-sub">Contadas por separado de la suite automatizada.</div>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Suites contadas por separado</span>
+            </div>
+          </div>
+        </div>
+        <div class="sec-label">009-B · pruebas dirigidas</div>
+        <div class="checks">
+          <div class="check">Instalación simplificada desde otra ruta</div>
+          <div class="check">Carga de registros sin duplicados</div>
+          <div class="check">Descarga privada de adjuntos</div>
+          <div class="check">Persistencia y restauración cifrada</div>
+        </div>
+        <div class="scenario-strip">Escenario del ensayo: <strong>2 clientes · 2 proyectos · 5 tareas · 5 cotizaciones · 2 servicios</strong></div>
+        <div class="footnote">Las omitidas son variantes de SQLite de bloqueos comprobados en PostgreSQL. Gemini realizó una revisión de estructura, no una auditoría ejecutada.</div>
+      </div>
+    </section>
+
+    <!-- ============ 10 · Demostración en vivo ============ -->
+    <section class="slide slide--dark" aria-label="Diapositiva 10 de 11: Demostración en vivo" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">10 · 3–4 min</div>
+        <h2 class="slide-title">Demostración en vivo</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row">
+          <div class="col col-620 col--pin">
+            <div class="sec-label">Recorrido · cinco pasos</div>
+            <div class="steps">
+              <div class="step"><span class="step-n">1</span><span class="step-t">Abrir sesión preparada de propietario y proyectos.</span></div>
+              <div class="step"><span class="step-n">2</span><span class="step-t">INNOVA: responsables, tareas y avance; supervisor y colaborador en sesiones separadas.</span></div>
+              <div class="step"><span class="step-n">3</span><span class="step-t">Horizonte en revisión: historial, observaciones y ZIP autorizado — no cerrar el proyecto.</span></div>
+              <div class="step"><span class="step-n">4</span><span class="step-t">Cotizaciones, servicios, avisos y reportes PDF/Excel.</span></div>
+              <div class="step"><span class="step-n">5</span><span class="step-t">Docker Desktop y los paquetes USB.</span></div>
+            </div>
+            <div class="warn-box">
+              <div class="warn">Usar las capturas de respaldo si la aplicación no está disponible.</div>
+              <div class="warn">En vivo: no instalar Docker, no escanear QR ni configurar Gmail.</div>
+            </div>
+          </div>
+          <div class="col col-524 col--pin">
+            <div class="link-label">Enlaces locales · solo en el equipo anfitrión</div>
+            <a class="demo-link" href="http://localhost:8081" target="_blank" rel="noopener">
+              <span class="demo-link-tag">DEMO</span>
+              <span class="demo-link-url">http://localhost:8081</span>
+            </a>
+            <a class="demo-link" href="http://localhost:8080" target="_blank" rel="noopener">
+              <span class="demo-link-tag">PORTABLE</span>
+              <span class="demo-link-url">http://localhost:8080</span>
+            </a>
+            <div class="host-badge">Accesibles solo en el equipo anfitrión donde corre Docker. No se incrusta la aplicación en esta presentación.</div>
+            <div class="sec-label">Galería de respaldo · escenario ficticio</div>
+            <div class="gallery">
+              <figure class="gitem" data-zoom role="button" tabindex="0" data-caption="Propietario — proyecto «Plataforma web de servicios» (Horizonte) en revisión · copia ficticia de ensayo (18080); no son datos reales.">
+                <img src="assets/Docker-01-propietario.png" alt="Vista del propietario" draggable="false">
+              </figure>
+              <figure class="gitem" data-zoom role="button" tabindex="0" data-caption="Supervisor — proyecto «Sitio web corporativo» (INNOVA Digital) activo · copia ficticia de ensayo (18080); no son datos reales.">
+                <img src="assets/Docker-02-supervisor.png" alt="Vista del supervisor" draggable="false">
+              </figure>
+              <figure class="gitem" data-zoom role="button" tabindex="0" data-caption="Colaborador — tarea «Desarrollo frontend» con evidencias y entrega a revisión · copia ficticia de ensayo (18080); no son datos reales.">
+                <img src="assets/Docker-03-colaborador.png" alt="Vista del colaborador" draggable="false">
+              </figure>
+              <figure class="gitem" data-zoom role="button" tabindex="0" data-caption="Pantalla de cotizaciones del escenario ficticio; no son datos reales.">
+                <img src="assets/04-cotizaciones-ficticias.png" alt="Pantalla de cotizaciones" draggable="false">
+              </figure>
+              <figure class="gitem" data-zoom role="button" tabindex="0" data-caption="Pantalla de servicios (hosting y dominios) del escenario ficticio; no son datos reales.">
+                <img src="assets/05-servicios-ficticios.png" alt="Pantalla de servicios" draggable="false">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · Conclusión y próximos pasos ============ -->
+    <section class="slide slide--dark" aria-label="Diapositiva 11 de 11: Conclusión y próximos pasos" aria-hidden="true">
+      <header class="slide-head">
+        <div class="kicker">11 · 30 s</div>
+        <h2 class="slide-title">Conclusión y próximos pasos</h2>
+        <div class="title-rule"></div>
+      </header>
+      <div class="slide-body">
+        <div class="body-row body-row--auto">
+          <div class="col col-640">
+            <div class="sec-label">La propuesta</div>
+            <div class="pillars">
+              <div class="pillar">
+                <span class="pillar-n">01</span>
+                <div>
+                  <div class="pillar-t">Organización</div>
+                  <div class="pillar-s">Centraliza responsables, estados, entregables y plazos.</div>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-n">02</span>
+                <div>
+                  <div class="pillar-t">Trazabilidad</div>
+                  <div class="pillar-s">Historial de asignación, observaciones y revisión, con origen comercial integrado.</div>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-n">03</span>
+                <div>
+                  <div class="pillar-t">Viabilidad técnica</div>
+                  <div class="pillar-s">Suite 009: 143 aprobadas · 4 omitidas · 0 fallidas.</div>
+                </div>
+              </div>
+              <div class="pillar">
+                <span class="pillar-n">04</span>
+                <div>
+                  <div class="pillar-t">Portabilidad</div>
+                  <div class="pillar-s">Docker: dos imágenes, TAR con SHA-256 y transferencia por USB.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col col-504">
+            <div class="sec-label">Próximos pasos</div>
+            <div class="next-list">
+              <div class="next-item">Evaluación real de impacto en la empresa</div>
+              <div class="next-item">HTTPS y alojamiento empresarial</div>
+              <div class="next-item">Segundo ordenador físico</div>
+              <div class="next-item">Validación pública de CAPTCHA y cPanel</div>
+            </div>
+            <div class="callout">Sin afirmar cumplimiento legal ni seguridad absoluta.</div>
+          </div>
+        </div>
+        <div class="thanks-row">
+          <div class="thanks">Gracias</div>
+          <div class="fuentes">
+            Fuentes: docs/PRUEBAS.md · docs/PORTABILIDAD.md · docs/TECNOLOGIAS.md · docs/CONTEXTO.md · docs/SUSTENTACION.md · distribucion/demo/GUIA_DEMO.md (paquete 009-B).<br>
+            Capturas: documentación 009-B — ensayo aislado (18080) y escenario ficticio; no representan datos reales.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ Barra de navegación ============ -->
+<footer class="hud" role="contentinfo">
+  <div class="hud-left">
+    <button type="button" class="hud-btn" id="btnPrev" aria-label="Diapositiva anterior" title="Anterior (←)">‹ Anterior</button>
+    <button type="button" class="hud-btn" id="btnNext" aria-label="Diapositiva siguiente" title="Siguiente (→ o Espacio)">Siguiente ›</button>
+    <div class="hud-count" aria-live="polite"><span id="countNow">01</span> / 11</div>
+    <div class="hud-section" id="hudSection">Portada</div>
+  </div>
+  <div class="hud-right">
+    <button type="button" class="hud-btn" id="btnIndex" aria-haspopup="dialog" title="Índice (I)">Índice <kbd>I</kbd></button>
+    <button type="button" class="hud-btn" id="btnNotes" aria-pressed="false" title="Notas del expositor (N)">Notas <kbd>N</kbd></button>
+    <button type="button" class="hud-btn" id="btnFull" title="Pantalla completa (F)">Pantalla completa <kbd>F</kbd></button>
+  </div>
+</footer>
+
+<!-- ============ Notas del expositor (ocultas por defecto) ============ -->
+<aside class="notes" id="notesPanel" hidden aria-label="Notas del expositor">
+  <div class="notes-head">
+    <strong>Notas del expositor</strong>
+    <span id="notesSlideLabel">01 · Portada</span>
+    <button type="button" class="notes-close" id="notesClose" aria-label="Cerrar notas">✕</button>
+  </div>
+  <div class="notes-body">
+    <p><span class="notes-tag">Guion</span><span id="notesGuion"></span></p>
+    <p><span class="notes-tag notes-tag--o">Transición</span><span id="notesTrans"></span></p>
+  </div>
+</aside>
+
+<!-- ============ Índice ============ -->
+<div class="overlay overlay--index" id="indexOverlay" hidden role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+  <div class="index-panel">
+    <div class="index-head">
+      <h2>Índice de <span>diapositivas</span></h2>
+      <button type="button" class="overlay-close" id="indexClose">Cerrar ✕</button>
+    </div>
+    <ol class="index-list" id="indexList"></ol>
+  </div>
+</div>
+
+<!-- ============ Ampliación de capturas ============ -->
+<div class="overlay overlay--lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar captura ampliada">✕</button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
